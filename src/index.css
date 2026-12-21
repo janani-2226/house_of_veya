@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+/* Korvai: two silks, interlocked. Nothing else is allowed in the interface. */
+@theme {
+  --color-*: initial;
+  --color-kumkum: #7c0d1e;
+  --color-veshti: #f4f0e8;
+  --font-display: 'Rozha One', 'Rozha Fallback', serif;
+  --font-sans: 'Anek Latin Variable', 'Anek Fallback', sans-serif;
+}
+
+/* Metric-matched fallbacks keep the layout still while the fonts load. */
+@font-face { font-family: 'Rozha Fallback'; src: local('Georgia'); size-adjust: 104%; }
+@font-face { font-family: 'Anek Fallback'; src: local('Arial'); size-adjust: 94%; }
+
+html { background: var(--color-veshti); color: var(--color-kumkum); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font: 400 1.0625rem/1.45 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--color-kumkum); color: var(--color-veshti); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
