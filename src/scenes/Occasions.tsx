@@ -39,7 +39,7 @@ export default function Occasions() {
   }, [reduced, open, steps])
 
   return (
-    <section ref={root} data-ground="kumkum" aria-label="Occasions" style={reduced ? undefined : { height: `${100 + (steps + 0.5) * (wide ? 95 : 110)}vh` }}>
+    <section ref={root} aria-label="Occasions" style={reduced ? undefined : { height: `${100 + (steps + 0.5) * (wide ? 95 : 110)}vh` }}>
       <ul className={reduced ? 'grid md:grid-cols-2' : 'sticky top-0 h-svh overflow-hidden bg-kumkum'}>
         {LIST.map(({ word, photo, from }, i) => (
           <li key={word} data-panel className={`overflow-hidden ${reduced ? `relative ${i === 4 ? 'md:col-span-2 md:mx-auto md:w-1/2' : ''}` : `absolute inset-y-0 w-full md:w-1/2 ${i % 2 ? 'md:right-0' : 'md:left-0'}`}`}>
