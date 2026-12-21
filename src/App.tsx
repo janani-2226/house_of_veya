@@ -13,7 +13,7 @@ export default function App() {
 
   // The corner logo steps aside for the large one in the footer.
   useEffect(() => {
-    const watcher = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { rootMargin: '0px 0px -50% 0px' })
+    const watcher = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { rootMargin: '0px 0px -30% 0px' })
     watcher.observe(document.querySelector('[data-footer]')!)
     return () => watcher.disconnect()
   }, [])

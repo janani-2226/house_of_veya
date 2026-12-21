@@ -1,30 +1,59 @@
-import { bookingUrl, INSTAGRAM_HANDLE, WHATSAPP_NUMBER } from '../config'
+import type { ReactNode } from 'react'
+import { bookingUrl, INSTAGRAM_HANDLE, SERVICES, WHATSAPP_NUMBER } from '../config'
 import { PHOTOS } from './photos'
 
 const phone = WHATSAPP_NUMBER.replace(/^(\d{2})(\d{5})(\d{5})$/, '+$1 $2 $3')
-const link = 'inline-block py-1 underline decoration-1 underline-offset-4 hover:decoration-2'
+const contact = 'inline-flex min-h-11 items-center gap-3 whitespace-nowrap underline-offset-4 hover:underline'
 
-// The page closes on the lower half of the photograph it opened with: the last jhumka, then open wall.
+const WhatsAppIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden className="size-6 shrink-0 fill-current">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+  </svg>
+)
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden className="size-6 shrink-0 fill-none stroke-current stroke-2">
+    <rect x="2" y="2" width="20" height="20" rx="5.5" /><circle cx="12" cy="12" r="4.6" /><circle cx="17.6" cy="6.4" r="1.3" className="fill-current stroke-none" />
+  </svg>
+)
+
+const Column = ({ title, className, children }: { title: string; className?: string; children: ReactNode }) => (
+  <div className={className}>
+    <h3 className="mb-4 font-display text-xl leading-none">{title}</h3>
+    {children}
+  </div>
+)
+
 export default function Footer() {
-  const { src, w, h } = PHOTOS.knot
+  const { src, w, h, alt } = PHOTOS.dupatta
   return (
-    <footer data-footer className="bg-kumkum text-veshti">
-      <div className="relative md:h-[56vw] md:overflow-hidden">
-        <img src={src} width={w} height={h} alt="" loading="lazy" className="block aspect-square w-full object-cover object-bottom md:absolute md:bottom-0 md:aspect-auto md:h-auto" />
-        <div className="px-5 pt-12 pb-14 md:absolute md:right-[5vw] md:bottom-[4.5vw] md:p-0 md:text-right md:text-kumkum">
-          <h2 className="font-display text-[15vw] leading-[0.95] tracking-[-0.02em] md:text-[5.4vw] md:whitespace-nowrap">Your mirror is waiting.</h2>
-          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-8 block bg-veshti px-8 py-5 text-center text-lg leading-none font-medium text-kumkum hover:bg-veshti/85 md:mt-[2.4vw] md:inline-block md:bg-kumkum md:px-[3vw] md:py-[1.5vw] md:text-[max(1rem,1.5vw)] md:text-veshti md:hover:bg-kumkum/85">Book a styling session</a>
+    <footer data-footer>
+      <div className="grid bg-veshti md:grid-cols-[42vw_1fr] md:items-center">
+        <img src={src} width={w} height={h} alt={alt} loading="lazy" className="block h-auto w-full" />
+        <div className="px-5 py-14 md:px-[6vw] md:py-0">
+          <h2 className="font-display text-[15vw] leading-[0.95] tracking-[-0.02em] md:text-[7vw]">Your mirror <br />is waiting.</h2>
+          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-8 block bg-kumkum px-8 py-5 text-center text-lg leading-none font-medium text-veshti hover:bg-kumkum/85 md:mt-[3vw] md:inline-block md:px-10">Book a styling session</a>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-veshti/25 px-5 py-12 md:grid-cols-[1fr_auto_auto_auto] md:items-center md:gap-x-[6vw] md:border-0 md:px-[5vw] md:py-14">
-        <img src="/logo.webp" width={720} height={720} alt="House of Veya. Bridal, her moment, her styling." loading="lazy" className="col-span-2 h-auto w-44 md:col-span-1 md:w-48" />
-        <p className="font-display text-2xl leading-tight">Coimbatore<br />Karur<br />Online</p>
-        <p>
-          WhatsApp<br />
-          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${link} whitespace-nowrap`}>{phone}</a>
-          {INSTAGRAM_HANDLE && <><br /><a href={`https://instagram.com/${INSTAGRAM_HANDLE}`} target="_blank" rel="noopener noreferrer" className={link}>@{INSTAGRAM_HANDLE}</a></>}
-        </p>
-        <a href="#top" className={`${link} justify-self-start`}>Back to top</a>
+
+      <div className="bg-kumkum px-5 pt-14 pb-6 text-veshti md:px-[5vw] md:pt-20 md:pb-8">
+        <div className="grid gap-x-10 gap-y-11 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_0.9fr_1fr]">
+          <div>
+            <img src="/logo.webp" width={720} height={720} alt="House of Veya. Bridal, her moment, her styling." loading="lazy" className="h-auto w-36" />
+            <p className="mt-6 max-w-[17rem]">Bridal, occasion and personal styling by Janani.</p>
+          </div>
+          <Column title="Services" className="hidden sm:block"><ul className="grid gap-2">{SERVICES.map((s) => <li key={s}>{s}</li>)}</ul></Column>
+          <Column title="Locations"><ul className="grid gap-2"><li>Coimbatore</li><li>Karur</li><li>Online everywhere</li></ul></Column>
+          <Column title="Contact">
+            <ul className="-mt-2 grid gap-1">
+              <li><a href={bookingUrl} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${phone}`} className={contact}><WhatsAppIcon />{phone}</a></li>
+              <li><a href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${INSTAGRAM_HANDLE}`} className={contact}><InstagramIcon />{INSTAGRAM_HANDLE}</a></li>
+            </ul>
+          </Column>
+        </div>
+        <div className="mt-14 flex items-center justify-between border-t border-veshti/30 pt-4 text-[0.9375rem] md:mt-20">
+          <p>© {new Date().getFullYear()} House of Veya</p>
+          <a href="#top" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Back to top</a>
+        </div>
       </div>
     </footer>
   )

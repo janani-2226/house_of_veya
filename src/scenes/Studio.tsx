@@ -1,6 +1,5 @@
+import { SERVICES } from '../config'
 import { PHOTOS, type Photo } from './photos'
-
-const SERVICES = ['Bridal and wedding styling', 'Family event styling', 'Personal and wardrobe styling', 'Colour palette analysis', 'Body-shape guidance', 'Shopping together', 'Online styling']
 
 function Whole({ photo, className = '' }: { photo: Photo; className?: string }) {
   return <img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy" className={`block h-auto w-full ${className}`} />

@@ -9,4 +9,5 @@ export const PHOTOS = {
   plate: { src: '/photos/plate.jpg', w: 735, h: 753, alt: 'Hennaed hands holding white blossoms over an engraved metal plate.' },
   seated: { src: '/photos/red-veil-seated.jpg', w: 736, h: 920, alt: 'A woman in embroidered red sits beneath a sheer red dupatta that billows over her.' },
   boutique: { src: '/photos/boutique.jpg', w: 736, h: 981, alt: 'A stylist adjusts an orange lehenga in front of a gilt mirror.' },
+  dupatta: { src: '/photos/flying-dupatta.jpg', w: 640, h: 640, alt: 'A red dupatta sweeps past a bride in a red lehenga, her hennaed hands stacked with gold bangles.' },
 } satisfies Record<string, Photo>
